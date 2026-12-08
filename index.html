@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101812">
+    <title>Keepers of the Vale</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Keepers of the Vale home">
+          <span class="brand-mark" aria-hidden="true">♜</span>
+          <span><strong>KEEPERS</strong><small>OF THE VALE</small></span>
+        </a>
+        <div class="topbar-note"><span class="status-dot"></span> THE FRONTIER IS UNDER SIEGE</div>
+        <div class="topbar-right">FIELD COMMAND <span class="commander-mark">✦</span></div>
+      </header>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow">THE NORTHERN FRONT · YEAR 04</p>
+          <h1>Hold the <em>line.</em></h1>
+          <p class="intro-copy">Orcs are on the march. Build your defenses, earn coin for every victory, and keep the Vale standing.</p>
+        </div>
+        <div class="stage-stamp" aria-label="Current stage">
+          <span class="stamp-icon">⚑</span>
+          <span><small>CURRENT STAGE</small><strong id="stage-number">01</strong></span>
+        </div>
+      </section>
+
+      <section class="battle-layout" aria-label="Castle defense game">
+        <div class="battle-column">
+          <div class="battle-bar">
+            <div class="battle-location"><span class="location-icon">⌖</span><span><strong>ASHEN PASS</strong><small>WESTERN APPROACH</small></span></div>
+            <div class="battle-stats">
+              <div class="stat"><span class="stat-icon heart">♥</span><span><small>KEEP</small><strong id="health-value">20</strong></span></div>
+              <div class="stat"><span class="stat-icon coin-icon">◈</span><span><small>GOLD</small><strong id="coin-value">190</strong></span></div>
+              <div class="stat"><span class="stat-icon skull">☠</span><span><small>DEFEATED</small><strong id="kill-value">0</strong></span></div>
+            </div>
+          </div>
+
+          <div class="board-wrap">
+            <canvas id="game-board" width="960" height="600" aria-label="Defense map. Select a tower, then select an open tile to build."></canvas>
+            <div id="board-hint" class="board-hint">CHOOSE A TOWER TO BEGIN BUILDING</div>
+            <div id="wave-banner" class="wave-banner" aria-live="polite"></div>
+          </div>
+
+          <div class="battle-footer">
+            <div class="legend"><span><i class="legend-path"></i> ORC TRAIL</span><span><i class="legend-build"></i> BUILDABLE GROUND</span></div>
+            <div id="wave-status" class="wave-status">AWAITING YOUR COMMAND</div>
+          </div>
+        </div>
+
+        <aside class="command-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">YOUR RESOURCES</p><h2>War room</h2></div>
+            <span class="warroom-icon">⚔</span>
+          </div>
+
+          <div class="wave-card">
+            <div class="wave-card-top"><span id="wave-label">STAGE 01</span><span class="wave-state"><i></i><span id="wave-state-text">READY</span></span></div>
+            <div class="wave-title" id="wave-title">The first raiders</div>
+            <p id="wave-description">A scout party is gathering beyond the pass.</p>
+            <button id="wave-button" class="wave-button"><span id="wave-button-label">START STAGE</span><span>→</span></button>
+            <div class="speed-control">
+              <span>SPEED</span>
+              <div class="speed-buttons" role="group" aria-label="Game speed">
+                <button class="speed-button selected" type="button" data-speed="1" aria-pressed="true">1x</button>
+                <button class="speed-button" type="button" data-speed="2" aria-pressed="false">2x</button>
+                <button class="speed-button" type="button" data-speed="3" aria-pressed="false">3x</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tower-section">
+            <div class="section-title"><h3>Build defenses</h3><span>SELECT TO PLACE</span></div>
+            <div class="tower-list">
+              <button class="tower-card" data-tower="archer" aria-pressed="false">
+                <span class="tower-art archer-art" aria-hidden="true">➶</span>
+                <span class="tower-info"><strong>Ranger post</strong><small>Quick · single target</small></span>
+                <span class="tower-cost"><i>◈</i> 60</span>
+              </button>
+              <button class="tower-card" data-tower="cannon" aria-pressed="false">
+                <span class="tower-art cannon-art" aria-hidden="true">✹</span>
+                <span class="tower-info"><strong>Siege mortar</strong><small>Heavy · splash damage</small></span>
+                <span class="tower-cost"><i>◈</i> 100</span>
+              </button>
+              <button class="tower-card" data-tower="frost" aria-pressed="false">
+                <span class="tower-art frost-art" aria-hidden="true">❄</span>
+                <span class="tower-info"><strong>Frost shrine</strong><small>Slows · crowd control</small></span>
+                <span class="tower-cost"><i>◈</i> 85</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="tower-details" class="tower-details" hidden>
+            <div class="section-title"><h3 id="selected-tower-name">Ranger post</h3><span id="tower-level">LEVEL 1</span></div>
+            <div class="tower-detail-stats"><span>POWER <strong id="tower-power">—</strong></span><span>RANGE <strong id="tower-range">—</strong></span></div>
+            <div class="tower-actions">
+              <button id="upgrade-button" class="upgrade-button">UPGRADE <span id="upgrade-cost">◈ 80</span></button>
+              <button id="sell-button" class="sell-button" aria-label="Sell selected tower">SELL</button>
+            </div>
+          </div>
+
+          <div class="tips-card"><span class="tips-icon">✦</span><p><strong>Field notes</strong><br>Orcs drop gold when defeated. Place towers near the trail and upgrade your strongest positions between stages.</p></div>
+          <div class="panel-bottom"><span>VALE DEFENSE CORPS</span><span>EST. 847</span></div>
+        </aside>
+      </section>
+      <footer class="page-footer"><span>THE VALE REMEMBERS ITS DEFENDERS.</span><span>✦ &nbsp; HOLD FAST &nbsp; ✦</span></footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
