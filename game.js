@@ -163,7 +163,10 @@
   function makeEnemy() {
     const boss = stage % 5 === 0 && wave.spawned === wave.total;
     const heavy = !boss && wave.spawned % 4 === 0;
-    const hp = boss ? 340 + stage * 35 : heavy ? 90 + stage * 14 : 42 + stage * 9;
+    const baseHp = boss ? 340 + stage * 35 : heavy ? 90 + stage * 14 : 42 + stage * 9;
+    const stageGrowth = stage - 1;
+    const hp = Math.ceil(baseHp * (1 + stageGrowth * 0.12));
+    const baseReward = boss ? 110 : heavy ? 28 : 15;
     enemies.push({
       x: path[0].x - 30,
       y: path[0].y,
@@ -171,7 +174,8 @@
       hp,
       maxHp: hp,
       speed: boss ? 34 : heavy ? 47 : 58 + Math.min(stage * 1.5, 24),
-      reward: boss ? 110 : heavy ? 28 : 15,
+      reward: baseReward + stageGrowth * (boss ? 15 : heavy ? 6 : 4),
+      castleDamage: 1 + Math.floor(stageGrowth / 2) + (heavy ? 1 : 0) + (boss ? 2 : 0),
       radius: boss ? 18 : heavy ? 12 : 10,
       boss,
       heavy,
@@ -261,9 +265,8 @@
       const target = path[enemy.pathIndex + 1];
       if (!target) {
         enemy.dead = true;
-        health--;
+        health = Math.max(0, health - enemy.castleDamage);
         if (health <= 0) {
-          health = 0;
           gameOver = true;
           wave.active = false;
           showBanner("THE KEEP HAS FALLEN");
